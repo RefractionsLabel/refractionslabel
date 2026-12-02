@@ -11,7 +11,11 @@
 		<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="Refractions" />
 		<link rel="manifest" href="/favicon/site.webmanifest" />
-		<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+		<script>
+			if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+				location.replace('/admin/' + location.hash);
+			}
+		</script>
 		%sveltekit.head%
 		<!-- MailerLite Universal -->
 		<script>
