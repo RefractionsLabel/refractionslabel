@@ -5,17 +5,20 @@
 
 	let { children } = $props();
 
-	/** Same hero bg as /releases (no dedicated Events/Store/Radio/Returns assets). */
+	/** Same hero bg as /releases (no dedicated Events/Store/Radio/policy-page assets). */
 	const backgroundKeyBySegment: Record<string, string> = {
 		events: 'Releases',
 		store: 'Releases',
 		radio: 'Releases',
-		returns: 'Releases'
+		returns: 'Releases',
+		shipping: 'Releases',
+		privacy: 'Releases'
 	};
 
 	/** Tab titles that differ from the capitalised URL segment. */
 	const titleBySegment: Record<string, string> = {
-		returns: 'Returns & Cancellations'
+		returns: 'Returns & Cancellations',
+		privacy: 'Privacy Notice'
 	};
 
 	const pageTitle = $derived.by(() => {

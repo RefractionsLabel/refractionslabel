@@ -42,7 +42,7 @@
 <footer
 	class="flex w-full flex-col items-center gap-6 bg-footer p-4 min-[1366px]:flex-row min-[1366px]:items-center min-[1366px]:justify-between min-[1366px]:gap-4"
 >
-	<p class="text-center !text-[0.55rem] sm:!text-[0.675rem] min-[1366px]:!text-[0.75rem] shrink-0">
+	<p class="text-left !text-[0.55rem] sm:!text-[0.675rem] min-[1366px]:!text-[0.75rem] shrink-0">
 		<!-- Each part stays on one line; on narrow phones the links drop below. -->
 		<span class="whitespace-nowrap"
 			>Refractions<span class="font-sans">®</span> is a registered trademark of Refractions Label Ltd.</span
@@ -56,9 +56,13 @@
 				class="underline underline-offset-2 hover:opacity-80">All links</a
 			>
 			<span aria-hidden="true" class="mx-2">·</span>
+			<a href="/shipping" class="underline underline-offset-2 hover:opacity-80">Shipping</a>
+			<span aria-hidden="true" class="mx-2">·</span>
 			<a href="/returns" class="underline underline-offset-2 hover:opacity-80"
 				>Returns & cancellations</a
-			></span
+			>
+			<span aria-hidden="true" class="mx-2">·</span>
+			<a href="/privacy" class="underline underline-offset-2 hover:opacity-80">Privacy</a></span
 		>
 	</p>
 	<!-- Three columns at the old per-logo width (max-w-xl / 4 × 3 = 27rem), so the
