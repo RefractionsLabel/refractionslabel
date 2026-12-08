@@ -48,7 +48,7 @@
 				onclick={() => (window.location.href = '/releases/' + file.slug)}
 			>
 				<img
-					class="mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block aspect-square w-full object-cover border border-primary/20"
+					class="mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block aspect-square w-full object-cover"
 					src={file.attributes.cover_art}
 					alt="Cover art for {file.attributes.title}"
 				/>

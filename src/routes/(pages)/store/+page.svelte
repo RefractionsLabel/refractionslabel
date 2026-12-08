@@ -21,7 +21,7 @@
 					onclick={() => (window.location.href = '/store/' + item.slug)}
 				>
 					<img
-						class="mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block aspect-square w-full object-cover border border-primary/20"
+						class="mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block aspect-square w-full object-cover"
 						src={item.attributes.cover_art}
 						alt={item.attributes.image_alt ?? `Cover art for ${item.attributes.title}`}
 					/>

@@ -46,7 +46,7 @@
 				onclick={() => (window.location.href = '/radio/' + file.slug)}
 			>
 				<img
-					class="mx-auto mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block h-auto border border-primary/20"
+					class="mx-auto mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block h-auto"
 					src={file.attributes.episode_art}
 					alt="Artwork for {file.attributes.title}"
 				/>
