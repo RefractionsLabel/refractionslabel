@@ -67,10 +67,11 @@
 
 	.policy :global(ul) {
 		list-style: disc;
-		padding-left: 1.5rem;
+		padding-left: 1.25rem !important;
 	}
 
 	.policy :global(li) {
+		list-style-position: outside;
 		margin-bottom: 0.25rem;
 	}
 

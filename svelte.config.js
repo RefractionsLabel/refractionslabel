@@ -1,5 +1,4 @@
-// import adapter from '@sveltejs/adapter-netlify'; uncomment this when you need to deploy to Netlify
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-netlify';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */

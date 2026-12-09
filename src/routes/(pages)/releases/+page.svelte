@@ -1,5 +1,7 @@
 <script lang="ts">
 	import HighlightedHeader from '$lib/components/HighlightedHeader.svelte';
+	import ListingCard from '$lib/components/ListingCard.svelte';
+	import { slugOf } from '$lib/content';
 
 	type ReleaseAttributes = {
 		title: string;
@@ -27,7 +29,7 @@
 	});
 	const releases: Array<Release> = Object.entries(releasesImport)
 		.map(([path, mod]: [string, ReleaseModule]) => {
-			const slug = path.split('/').at(-1)?.replace('.md', '') || '';
+			const slug = slugOf(path);
 			const { attributes, markdown } = mod;
 			return { slug, attributes, markdown } as Release;
 		})
@@ -36,27 +38,16 @@
 
 <div class="main-content w-full !px-2 !py-10 sm:!px-4 lg:!px-20">
 	<HighlightedHeader headerText="RELEASES"></HighlightedHeader>
-	<div
-		class="grid w-full grid-cols-1 gap-12 px-16 md:px-0
-           md:grid-cols-2
-           lg:grid-cols-3 md:gap-4 lg:gap-8"
-	>
+	<div class="flex w-full flex-wrap justify-center gap-12 px-16 md:gap-4 md:px-0 lg:gap-8">
 		{#each releases as file (file.slug)}
-			<button
-				class="flex flex-col !w-full !bg-white p-3 text-center text-primary shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow duration-200 hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)]
-                       font-variation"
-				onclick={() => (window.location.href = '/releases/' + file.slug)}
+			<ListingCard
+				href="/releases/{file.slug}"
+				image={file.attributes.cover_art}
+				alt="Cover art for {file.attributes.title}"
+				title={file.attributes.title}
 			>
-				<img
-					class="mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block aspect-square w-full object-cover"
-					src={file.attributes.cover_art}
-					alt="Cover art for {file.attributes.title}"
-				/>
-				<h2 class="md:py-0 leading-none text-primary text-l!">
-					{file.attributes.title}
-				</h2>
-				<p class=" py-2 !text-primary text-sm! uppercase">{file.attributes.artist}</p>
-			</button>
+				<p class="!text-primary text-sm! leading-tight uppercase">{file.attributes.artist}</p>
+			</ListingCard>
 		{/each}
 	</div>
 </div>

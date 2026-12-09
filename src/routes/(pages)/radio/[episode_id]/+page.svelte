@@ -1,26 +1,29 @@
 <script lang="ts">
-	import { format } from 'date-fns';
+	import { marked } from 'marked';
+	import BackLink from '$lib/components/BackLink.svelte';
+	import { formatDate } from '$lib/dates';
 
 	const { data } = $props();
-	const { title, series, date, episode_art, listen_link, embed_snippet, description } =
-		data.attributes;
+	const { title, series, date, episode_art, listen_link, embed_snippet, description } = $derived(
+		data.attributes
+	);
 
-	const embedHtml =
+	const embedHtml = $derived(
 		typeof embed_snippet === 'string' &&
-		embed_snippet.trim() !== '' &&
-		embed_snippet.trim().toUpperCase() !== 'N/A'
+			embed_snippet.trim() !== '' &&
+			embed_snippet.trim().toUpperCase() !== 'N/A'
 			? embed_snippet
-			: null;
+			: null
+	);
+
+	const body = $derived(marked.parse(description ?? ''));
 </script>
 
 <div class="main-content flex w-full flex-col gap-8 lg:w-[72vw]">
 	<div class="text-primary bg-white p-6 md:p-12">
-		<div class="flex w-full flex-col md:flex-row md:justify-between items-center">
-			<button
-				class="flex items-center justify-start cursor-pointer rounded-none !text-xs !mb-6 md:!text-sm border !border-primary !bg-primary text-white hover:!bg-white hover:text-primary hover:!border-primary"
-				onclick={() => (window.location.href = '/radio')}>← Back to radio</button
-			>
-			<p class="!text-sm text-primary !mb-4">{format(date, 'd MMMM yyyy')}</p>
+		<div class="mb-6 flex w-full flex-col items-center gap-4 md:flex-row md:justify-between">
+			<BackLink href="/radio" label="Back to radio" />
+			<p class="!text-sm text-primary">{formatDate(date, 'd MMMM yyyy')}</p>
 		</div>
 		<div class="grid w-full grid-cols-1 gap-4 md:grid-cols-[2fr_3fr] md:gap-12">
 			<div class="flex flex-col">
@@ -29,6 +32,7 @@
 				</div>
 				{#if embedHtml}
 					<div class="embed-container w-full mt-10">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 						{@html embedHtml}
 					</div>
 				{/if}
@@ -44,11 +48,12 @@
 						{series}
 					</div>
 
-					<div class="text-sm max-w-none normal-case text-primary mt-4 md:mt-12">
-						{@html description}
+					<div class="radio-description text-sm max-w-none normal-case text-primary mt-2 md:mt-4">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+						{@html body}
 					</div>
 				</div>
-				<div class="mt-10 lg:mt-0 flex justify-center md:justify-start">
+				<div class="mt-10 md:mt-12 flex justify-center md:justify-start">
 					<a
 						href={listen_link}
 						target="_blank"
@@ -62,3 +67,26 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	:global(.radio-description p) {
+		font-size: var(--text-sm);
+		margin: 0;
+	}
+	:global(.radio-description p + p) {
+		margin-top: 1rem;
+	}
+	:global(.radio-description a) {
+		text-decoration: underline;
+	}
+	:global(.radio-description strong) {
+		font-weight: 700;
+		font-variation-settings:
+			'wght' 700,
+			'wdth' 100;
+		font-size: inherit !important;
+	}
+	:global(.radio-description em) {
+		font-style: italic;
+	}
+</style>

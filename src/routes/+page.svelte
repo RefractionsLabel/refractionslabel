@@ -13,11 +13,9 @@
 
 <div class="flex min-h-screen flex-col p-6">
 	<main class="flex flex-1 flex-col items-center justify-center pt-40">
-		<img
-			alt="Main Brand Logo and Title"
-			src="/Logos/RefractionsLogoWhite.svg"
-			class="block h-auto w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-[32rem]"
-		/>
+		<h1 class="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-[32rem]">
+			<img alt="Refractions" src="/Logos/RefractionsLogoWhite.svg" class="block h-auto w-full" />
+		</h1>
 
 		<nav
 			class="mt-12 relative flex flex-col md:flex-row flex-nowrap md:flex-wrap md:items-center md:justify-center gap-x-6 gap-y-2 md:my-16 md:gap-x-10"
@@ -27,15 +25,10 @@
 					href={`${item.link}`}
 					target={item.link.startsWith('http') ? '_blank' : undefined}
 					rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-					class="text-xs no-underline [font-variation-settings:'wght'_400,'wdth'_100] lg:text-sm xl:text-ml p-4 hover:bg-white duration-400 text-white hover:text-gray-800 transition-colors lg:mx-8"
+					class="text-xs no-underline [font-variation-settings:'wght'_400,'wdth'_100] lg:text-sm xl:text-ml p-4 hover:bg-white duration-400 text-white hover:text-gray-800 transition-colors xl:mx-8"
 					>{item.title}</a
 				>
 			{/each}
-			<!-- {#if atTop}
-				<div transition:fade={{ duration: 400 }} class="absolute bottom-[-80px] left-1/2">
-					<MouseScrollIndicator />
-				</div>
-			{/if} -->
 		</nav>
 	</main>
 	<footer

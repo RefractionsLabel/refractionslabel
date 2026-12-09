@@ -15,13 +15,6 @@
 	];
 </script>
 
-<svelte:head>
-	<meta
-		name="description"
-		content="Cancellations, returns and refunds for orders from Refractions Label Ltd."
-	/>
-</svelte:head>
-
 <PolicyPage heading={['Returns &', 'Cancellations']}>
 	<h2>Cancellations</h2>
 	<p>

@@ -1,136 +1,63 @@
-<div class="flex w-full max-w-full min-w-0 flex-col gap-2">
-	<div id="mlb2-25336436" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-25336436 w-full min-w-0 max-w-full">
-	<div class="ml-form-align-center">
-		<div class="ml-form-embedWrapper embedForm">
-			<div class="ml-form-embedBody ml-form-embedBodyHorizontal row-form">
-				<div class="ml-form-embedContent" style="margin-bottom: 0px; "></div>
+<script lang="ts">
+	import { submitForm, type SubscribeStatus } from '$lib/mailerlite';
 
-				<form
-					class="ml-block-form"
-					action="https://assets.mailerlite.com/jsonp/1484010/forms/152931341720094068/subscribe"
-					data-code=""
-					method="post"
-					target="_blank"
-				>
-					<div class="ml-form-formContent horozintalForm">
-						<div class="ml-form-horizontalRow">
-							<div class="ml-input-horizontal w-full mr-2">
-								<div style="width: 100%;" class="horizontal-fields">
-									<div
-										class="ml-field-group ml-field-email ml-validate-email ml-validate-required !w-full"
-									>
-										<input
-											type="email"
-											class="form-control !w-full placeholder:text-center placeholder:text-primary !py-3 !text-xs xl:!text-sm !text-primary"
-											data-inputmask=""
-											name="fields[email]"
-											placeholder="Mailing List Email"
-											autocomplete="email"
-										/>
-									</div>
-								</div>
-							</div>
+	let status = $state<SubscribeStatus>('idle');
+	let errorMessage = $state('');
 
-							<div class="ml-button-horizontal primary">
-								<button
-									type="submit"
-									class="primary !py-3 !text-xs xl:!text-sm hover:!bg-primary hover:!text-white"
-								>
-									Subscribe
-								</button>
+	const onsubmit = async (e: SubmitEvent) => {
+		e.preventDefault();
+		status = 'sending';
+		const result = await submitForm(e.currentTarget as HTMLFormElement);
+		if (result.ok) {
+			status = 'done';
+		} else {
+			status = 'error';
+			errorMessage = result.message;
+		}
+	};
+</script>
 
-								<button disabled style="display: none;" type="button" class="loading">
-									<div class="ml-form-embedSubmitLoad"></div>
-									<span class="sr-only">Loading...</span>
-								</button>
-							</div>
-						</div>
-					</div>
-
-					<input type="hidden" name="ml-submit" value="1" />
-
-					<div class="ml-mobileButton-horizontal">
-						<button style="border-radius: none;" type="submit" class="primary">Subscribe</button>
-						<button disabled style="display: none;" type="button" class="loading">
-							<div class="ml-form-embedSubmitLoad"></div>
-							<span class="sr-only">Loading...</span>
-						</button>
-					</div>
-					<input type="hidden" name="anticsrf" value="true" />
-				</form>
-			</div>
-
-			<div class="ml-form-successBody row-success" style="display: none">
-				<div class="ml-form-successContent">
-					<h2>Thank you!</h2>
-					<p>You have successfully joined our subscriber list.</p>
-				</div>
-			</div>
-		</div>
-	</div>
-	</div>
-</div>
+{#if status === 'done'}
+	<p
+		class="border-2 border-primary py-3 text-center !text-xs text-primary xl:!text-sm"
+		role="status"
+	>
+		Subscribed to the mailing list.
+	</p>
+{:else}
+	<form
+		class="flex w-full flex-col gap-2"
+		action="https://assets.mailerlite.com/jsonp/1484010/forms/152931341720094068/subscribe"
+		method="post"
+		{onsubmit}
+	>
+		<input
+			type="email"
+			class="!w-full !border-primary !py-3 text-center !text-xs !text-primary placeholder:text-primary/60 xl:!text-sm"
+			name="fields[email]"
+			placeholder="Email address"
+			aria-label="Mailing list email"
+			autocomplete="email"
+			required
+		/>
+		<input type="hidden" name="ml-submit" value="1" />
+		<input type="hidden" name="anticsrf" value="true" />
+		<button
+			type="submit"
+			disabled={status === 'sending'}
+			class="!w-full !border-primary !py-3 !text-xs !text-primary xl:!text-sm hover:!bg-primary hover:!text-white"
+		>
+			Subscribe
+		</button>
+		{#if status === 'error'}
+			<p class="!text-[12px] normal-case text-primary" role="alert">{errorMessage}</p>
+		{/if}
+	</form>
+{/if}
 
 <style>
-	@keyframes ml-form-embedSubmitLoad {
-		0% {
-			transform: rotate(0deg);
-		}
-		100% {
-			transform: rotate(360deg);
-		}
-	}
-
-	.ml-form-horizontalRow {
-		display: flex;
-	}
-
-	.ml-form-successContent h2 {
-		font-size: 2em;
-	}
-	.ml-form-successContent p {
-		font-size: 1em;
-	}
-
-	.ml-mobileButton-horizontal {
-		display: none;
-		border-radius: none;
-	}
-
-	@media only screen and (max-width: 480px) {
-		#mlb2-25336436.ml-form-embedContainer
-			.ml-form-embedWrapper
-			.ml-form-embedBody
-			.ml-form-formContent.horozintalForm {
-			padding: 0 0 10px 0 !important;
-		}
-		.ml-form-formContent.horozintalForm .ml-button-horizontal {
-			display: none !important;
-		}
-		.ml-mobileButton-horizontal {
-			display: flex !important;
-			justify-content: center;
-			margin-bottom: 20px;
-			width: 100%;
-		}
-		.ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-input-horizontal > div {
-			padding-bottom: 0px !important;
-		}
-		.ml-form-formContent.horozintalForm .ml-form-horizontalRow .horizontal-fields {
-			margin-bottom: 10px !important;
-			width: 100% !important;
-		}
-	}
-
-	input[type='email'] {
-		border-radius: 0;
-		border-color: black;
-		margin-right: 1rem;
-	}
-
+	input,
 	button {
-		border-radius: none;
-		border-color: black;
-		color: black;
+		border-radius: 0;
 	}
 </style>

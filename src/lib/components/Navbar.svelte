@@ -24,13 +24,15 @@
 	];
 </script>
 
-<svelte:window on:scroll={isScrollAtTop} />
+<svelte:window onscroll={isScrollAtTop} />
 
 <header
 	class={`fixed inset-x-0 top-0 z-[99] flex w-full items-center justify-between bg-primary/80 transition-all px-[2%] duration-400 ${atTop ? 'py-10' : 'py-4'} ${menuOpen ? 'bg-primary/95' : ''}`}
 >
 	<a href="/" aria-label="Home" class="ml-[2%]"
-		><div class={'logo h-[30px] ' + (!atTop && !menuOpen ? 'minimised w-[30px]' : 'w-[160px]')}></div></a
+		><div
+			class={'logo h-[30px] ' + (!atTop && !menuOpen ? 'minimised w-[30px]' : 'w-[160px]')}
+		></div></a
 	>
 
 	<button
@@ -60,12 +62,12 @@
 		class="
 			absolute left-0 right-0 top-full bg-primary/95 flex text-center flex-col overflow-hidden
 			transition-all duration-400 ease-in-out md:static md:flex md:flex-row md:items-center md:bg-transparent md:p-0
-			{menuOpen ? ' opacity-100' : 'max-h-0 opacity-0'}
-			md:max-h-none md:opacity-100
+			{menuOpen ? ' opacity-100' : 'invisible max-h-0 opacity-0'}
+			md:visible md:max-h-none md:opacity-100
 		"
 	>
 		<div class="flex flex-col px-[2%] gap-4 py-6 pb-12 md:flex-row md:p-0 xl:gap-18">
-			{#each navlinks as link}
+			{#each navlinks as link (link.link)}
 				<a
 					href={link.link}
 					target={link.link.startsWith('http') ? '_blank' : undefined}

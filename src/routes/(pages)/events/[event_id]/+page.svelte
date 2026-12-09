@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { format } from 'date-fns';
 	import { marked } from 'marked';
+	import BackLink from '$lib/components/BackLink.svelte';
+	import { formatDate } from '$lib/dates';
 
 	const { data } = $props();
 	const {
@@ -13,7 +14,7 @@
 		event_art,
 		ticket_link,
 		description
-	} = data.attributes;
+	} = $derived(data.attributes);
 
 	// YAML 1.1 parses an unquoted 19:00 as a base-60 integer (19*60 = 1140),
 	// so a time may arrive as a number of minutes rather than a string.
@@ -27,29 +28,22 @@
 		return String(v).trim();
 	};
 
-	const times = [toTime(start_time), toTime(end_time)].filter(Boolean).join(' – ');
-	const body = marked.parse(description ?? '');
+	const times = $derived([toTime(start_time), toTime(end_time)].filter(Boolean).join(' – '));
+	const body = $derived(marked.parse(description ?? ''));
 </script>
 
 <div class="main-content flex w-full flex-col gap-8 lg:w-[72vw]">
 	<div class="text-primary bg-white p-6 md:p-12">
-		<div class="flex w-full flex-col md:flex-row md:justify-between items-center">
-			<button
-				class="flex items-center justify-start cursor-pointer rounded-none !text-xs !mb-6 md:!text-sm border !border-primary !bg-primary text-white hover:!bg-white hover:text-primary hover:!border-primary"
-				onclick={() => (window.location.href = '/events')}>← Back to events</button
-			>
-			<p class="!text-sm text-primary !mb-4">
-				{format(date, 'd MMMM yyyy')}{times ? ' · ' + times : ''}
+		<div class="mb-6 flex w-full flex-col items-center gap-4 md:flex-row md:justify-between">
+			<BackLink href="/events" label="Back to events" />
+			<p class="!text-sm text-primary">
+				{formatDate(date, 'd MMMM yyyy')}{times ? ' · ' + times : ''}
 			</p>
 		</div>
 		<div class="grid w-full grid-cols-1 gap-4 md:grid-cols-[2fr_3fr] md:gap-12">
 			<div class="flex flex-col">
 				<div class="cover-art w-full">
-					<img
-						src={event_art}
-						alt="Artwork for {title}"
-						class="aspect-[4/5] w-full object-cover"
-					/>
+					<img src={event_art} alt="Artwork for {title}" class="aspect-[4/5] w-full object-cover" />
 				</div>
 				{#if ticket_link}
 					<div class="mt-6 flex justify-center md:justify-start">
@@ -75,9 +69,8 @@
 						{venue}{location ? ', ' + location : ''}
 					</div>
 
-					<div
-						class="event-description text-sm max-w-none normal-case text-primary mt-4 md:mt-12"
-					>
+					<div class="event-description text-sm max-w-none normal-case text-primary mt-2 md:mt-4">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 						{@html body}
 					</div>
 				</div>

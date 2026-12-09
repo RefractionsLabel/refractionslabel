@@ -1,5 +1,6 @@
 <script lang="ts">
 	import HighlightedHeader from '$lib/components/HighlightedHeader.svelte';
+	import ListingCard from '$lib/components/ListingCard.svelte';
 	import { getStoreItems } from '$lib/store';
 
 	const items = getStoreItems();
@@ -9,34 +10,21 @@
 	<HighlightedHeader headerText="STORE"></HighlightedHeader>
 	{#if items.length}
 		<!-- Same card grid as /releases, with the price under the artist line. -->
-		<div
-			class="grid w-full grid-cols-1 gap-12 px-16 md:px-0
-           md:grid-cols-2
-           lg:grid-cols-3 md:gap-4 lg:gap-8"
-		>
+		<div class="flex w-full flex-wrap justify-center gap-12 px-16 md:gap-4 md:px-0 lg:gap-8">
 			{#each items as item (item.slug)}
-				<button
-					class="flex flex-col !w-full !bg-white p-3 text-center text-primary shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow duration-200 hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)]
-                       font-variation"
-					onclick={() => (window.location.href = '/store/' + item.slug)}
+				<ListingCard
+					href="/store/{item.slug}"
+					image={item.attributes.cover_art}
+					alt={item.attributes.image_alt ?? `Cover art for ${item.attributes.title}`}
+					title={item.attributes.title}
 				>
-					<img
-						class="mb-4 lg:mt-2 lg:mb-6 xl:mb-12 block aspect-square w-full object-cover"
-						src={item.attributes.cover_art}
-						alt={item.attributes.image_alt ?? `Cover art for ${item.attributes.title}`}
-					/>
-					<h2 class="md:py-0 leading-none text-primary text-l!">
-						{item.attributes.title}
-					</h2>
 					{#if item.attributes.artist}
-						<p class="pt-2 !text-primary text-sm! uppercase">{item.attributes.artist}</p>
+						<p class="!text-primary text-sm! leading-tight uppercase">{item.attributes.artist}</p>
 					{/if}
 					{#if String(item.attributes.price ?? '').trim()}
-						<p class="pt-1 pb-2 !text-primary text-sm!">{item.attributes.price}</p>
-					{:else}
-						<div class="pb-2"></div>
+						<p class="!text-primary text-sm! leading-tight">{item.attributes.price}</p>
 					{/if}
-				</button>
+				</ListingCard>
 			{/each}
 		</div>
 	{:else}

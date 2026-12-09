@@ -4,13 +4,6 @@
 	const contactEmail = 'hello@refractionslabel.com';
 </script>
 
-<svelte:head>
-	<meta
-		name="description"
-		content="How Refractions Label Ltd collects, uses and protects personal data from orders and the mailing list."
-	/>
-</svelte:head>
-
 <PolicyPage heading={['Privacy']}>
 	<p class="small">Last updated 5 December 2026</p>
 

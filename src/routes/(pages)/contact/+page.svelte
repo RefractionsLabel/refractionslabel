@@ -2,78 +2,81 @@
 	import EmailFormBlack from '$lib/components/EmailFormBlack.svelte';
 	import HighlightedHeader from '$lib/components/HighlightedHeader.svelte';
 
-	interface socialButton {
-		id: string;
-		title: string;
-		url: string;
-		lowercase?: boolean;
-	}
-
-	const socialButtons: socialButton[] = [
-		{
-			id: 'email',
-			title: 'hello@refractionslabel.com',
-			url: 'mailto:hello@refractionslabel.com',
-			lowercase: true
-		},
-		{
-			id: 'demoEmail',
-			title: 'demo@refractionslabel.com',
-			url: 'mailto:demo@refractionslabel.com',
-			lowercase: true
-		},
-		{
-			id: 'connect',
-			title: 'ALL LINKS',
-			url: 'http://ref.ract.fm/links/'
-		}
+	const emails = [
+		{ label: 'General enquiries', address: 'hello@refractionslabel.com' },
+		{ label: 'Demo submissions', address: 'demo@refractionslabel.com' }
 	];
+
+	const buttonClass =
+		'block w-full box-border border-2 border-primary bg-primary py-3 text-center !text-xs text-white no-underline transition-all duration-400 xl:!text-sm hover:bg-transparent hover:text-primary';
 </script>
 
 <div class="main-content w-full px-4 lg:!px-32 lg:py-10">
 	<HighlightedHeader headerText="CONTACT" />
 
 	<section
-		class="h-auto w-full md:box-border
-    bg-white text-primary flex flex-col gap-8 justify-center p-6 md:p-10 xl:p-16"
+		class="grid w-full grid-cols-1 gap-12 bg-white p-6 text-primary md:grid-cols-2 md:gap-16 md:p-10 xl:p-16"
 	>
-		<div>
-			<h3
-				class="!text-ml md:!text-ml xl:!text-l !tracking-[0.5px] xl:!tracking-[1px] font-variation leading-none text-center"
+		<div class="flex flex-col gap-6">
+			<h2 class="contact-heading">Get in touch</h2>
+			{#each emails as email (email.address)}
+				<div class="flex flex-col gap-2">
+					<p class="contact-label">{email.label}</p>
+					<a href="mailto:{email.address}" class="{buttonClass} !normal-case">{email.address}</a>
+				</div>
+			{/each}
+			<h2 class="contact-heading !mt-6">Socials</h2>
+			<a
+				href="https://ref.ract.fm/links/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class={buttonClass}>All links</a
 			>
-				REFRACTIONS LABEL LTD
-			</h3>
-
-			<address
-				class="!text-xs md:!text-sm xl:!text-ml font-normal not-italic leading-6 md:leading-7 uppercase-case text-center"
-			>
-				Collective Auction Rooms<br />
-				5-7 Buck Street<br />
-				London<br />
-				United Kingdom<br />
-				NW1 8NJ
-			</address>
 		</div>
 
-		<div class="mt-10 flex flex-col gap-2 md:mt-0">
+		<div class="flex flex-col gap-6">
+			<h2 class="contact-heading">Address</h2>
+			<address class="contact-address">
+				Refractions Label Ltd<br />
+				Collective Auction Rooms<br />
+				5-7 Buck Street<br />
+				London NW1 8NJ<br />
+				United Kingdom
+			</address>
+			<h2 class="contact-heading !mt-6">Mailing list</h2>
 			<EmailFormBlack />
-
-			{#each socialButtons as socialButton}
-				<button
-					id={socialButton.id}
-					onclick={() => window.open(socialButton.url, '_blank')}
-					class={`!w-full !border-2 !border-primary !bg-primary !py-3 !text-xs !text-white xl:!text-sm hover:!border-primary hover:!bg-transparent hover:!text-primary ${socialButton.lowercase ? '!normal-case' : ''}`}
-				>
-					{socialButton.title}
-				</button>
-			{/each}
-
-			<a
-				href="/returns"
-				class="!w-full box-border border-2 border-primary bg-primary py-3 text-center !text-xs text-white no-underline transition-all duration-400 xl:!text-sm hover:bg-transparent hover:text-primary"
-			>
-				RETURNS & CANCELLATIONS
-			</a>
 		</div>
 	</section>
 </div>
+
+<style>
+	.contact-heading {
+		font-family: 'podium-sharp-variable', sans-serif;
+		font-variation-settings:
+			'wght' 700,
+			'wdth' 50;
+		font-size: var(--text-l);
+		line-height: 1;
+		letter-spacing: 0.03125em;
+	}
+
+	.contact-label {
+		font-size: var(--text-xs);
+		opacity: 0.6;
+	}
+
+	.contact-address {
+		font-size: var(--text-xs);
+		font-style: normal;
+		line-height: 1.6;
+	}
+
+	@media (min-width: 768px) {
+		.contact-label {
+			font-size: var(--text-sm);
+		}
+		.contact-address {
+			font-size: var(--text-sm);
+		}
+	}
+</style>

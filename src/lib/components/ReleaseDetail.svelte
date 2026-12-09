@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { format } from 'date-fns';
 	import { marked } from 'marked';
+	import BackLink from '$lib/components/BackLink.svelte';
 	import TrackPreview from '$lib/components/TrackPreview.svelte';
+	import { formatDate } from '$lib/dates';
 
 	type Track = {
 		title: string;
@@ -40,28 +41,34 @@
 		price,
 		image_alt,
 		hide_date
-	} = attributes;
+	} = $derived(attributes);
 
-	const catNo = String(cat_no ?? '').trim();
-	const buyLabel = String(buy_label ?? '').trim() || 'Buy / Stream';
-	const priceText = String(price ?? '').trim();
-	const imageAlt = String(image_alt ?? '').trim() || `Cover art for ${title}`;
+	const catNo = $derived(String(cat_no ?? '').trim());
+	const buyLabel = $derived(String(buy_label ?? '').trim() || 'Buy / Stream');
+	const priceText = $derived(String(price ?? '').trim());
+	const imageAlt = $derived(String(image_alt ?? '').trim() || `Cover art for ${title}`);
 	// Catalogue number and release date; store-only items (merch) skip the date.
-	const meta = [catNo, hide_date ? '' : format(date, 'd MMMM yyyy')].filter(Boolean).join(' · ');
+	const meta = $derived(
+		[catNo, hide_date ? '' : formatDate(date, 'd MMMM yyyy')].filter(Boolean).join(' · ')
+	);
 
-	const tracklist: Track[] = Array.isArray(attributes.tracklist)
-		? attributes.tracklist.filter((t: Track) => t && t.title)
-		: [];
+	const tracklist: Track[] = $derived(
+		Array.isArray(attributes.tracklist)
+			? attributes.tracklist.filter((t: Track) => t && t.title)
+			: []
+	);
 
 	// Tracks keep their order and are grouped by the side/disc label they carry,
 	// so a release can be flat (no labels), A/B sides, or Disc 1 / Disc 2.
-	const groups: TrackGroup[] = tracklist.reduce((acc: TrackGroup[], track: Track) => {
-		const label = String(track.side ?? '').trim();
-		const current = acc.at(-1);
-		if (current && current.label === label) current.tracks.push(track);
-		else acc.push({ label, tracks: [track] });
-		return acc;
-	}, []);
+	const groups: TrackGroup[] = $derived(
+		tracklist.reduce((acc: TrackGroup[], track: Track) => {
+			const label = String(track.side ?? '').trim();
+			const current = acc.at(-1);
+			if (current && current.label === label) current.tracks.push(track);
+			else acc.push({ label, tracks: [track] });
+			return acc;
+		}, [])
+	);
 
 	// YAML 1.1 parses an unquoted 5:42 as a base-60 integer (5*60 + 42 = 342),
 	// so a duration may arrive as a number of seconds rather than a string.
@@ -80,24 +87,22 @@
 		typeof v === 'string' ? v.trim() : '';
 
 	// The CMS writes "N/A" when a release has no player, so treat that as empty.
-	const embedHtml =
+	const embedHtml = $derived(
 		typeof embed_snippet === 'string' &&
-		embed_snippet.trim() !== '' &&
-		embed_snippet.trim().toUpperCase() !== 'N/A'
+			embed_snippet.trim() !== '' &&
+			embed_snippet.trim().toUpperCase() !== 'N/A'
 			? embed_snippet
-			: null;
+			: null
+	);
 
-	const body = marked.parse(description ?? '');
+	const body = $derived(marked.parse(description ?? ''));
 </script>
 
 <div class="main-content flex w-full flex-col gap-8 lg:w-[72vw]">
 	<div class="text-primary bg-white p-6 md:p-12">
-		<div class="flex w-full flex-col md:flex-row md:justify-between items-center">
-			<button
-				class="flex items-center justify-start cursor-pointer rounded-none !text-xs !mb-6 md:!text-sm border !border-primary !bg-primary text-white hover:!bg-white hover:text-primary hover:!border-primary"
-				onclick={() => (window.location.href = backHref)}>← {backLabel}</button
-			>
-			<p class="!text-sm text-primary !mb-4">
+		<div class="mb-6 flex w-full flex-col items-center gap-4 md:flex-row md:justify-between">
+			<BackLink href={backHref} label={backLabel} />
+			<p class="!text-sm text-primary">
 				{meta}
 			</p>
 		</div>
@@ -108,6 +113,7 @@
 				</div>
 				{#if embedHtml}
 					<div class="embed-container w-full mt-10">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 						{@html embedHtml}
 					</div>
 				{/if}
@@ -126,6 +132,7 @@
 					</div>
 
 					<div class="release-description text-sm max-w-none normal-case text-primary mt-2 md:mt-4">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 						{@html body}
 					</div>
 				</div>
@@ -180,7 +187,7 @@
 										{String(i + 1).padStart(2, '0')}
 									</span>
 									<span class="grow">
-										{#if track.artist}{track.artist}{' — '}{/if}{track.title}
+										{#if track.artist}{track.artist} —&nbsp;{/if}{track.title}
 									</span>
 									{#if toDuration(track.duration)}
 										<span class="shrink-0 tabular-nums text-primary/50"

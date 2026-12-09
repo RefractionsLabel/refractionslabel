@@ -31,13 +31,6 @@
 	];
 </script>
 
-<svelte:head>
-	<meta
-		name="description"
-		content="Shipping destinations, costs, dispatch and delivery times for orders from Refractions Label Ltd."
-	/>
-</svelte:head>
-
 <PolicyPage heading={['Shipping']}>
 	<h2>Shipping rates</h2>
 	<p>
