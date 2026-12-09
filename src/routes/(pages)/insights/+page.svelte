@@ -58,9 +58,9 @@
 					</div>
 
 					<p class="mt-6 text-left !text-2xs md:!text-sm normal-case !text-black">
-						{file.attributes.description.length > 240
+						{(file.attributes.description ?? '').length > 240
 							? file.attributes.description.slice(0, 240) + '...'
-							: file.attributes.description}
+							: (file.attributes.description ?? '')}
 					</p>
 				</div>
 			</a>

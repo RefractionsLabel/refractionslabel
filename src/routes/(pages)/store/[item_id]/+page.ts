@@ -10,7 +10,10 @@ export const load: PageLoad = async ({ params }) => {
 	return {
 		attributes,
 		meta: {
-			title: attributes.hide_date ? attributes.title : `${attributes.artist} – ${attributes.title}`,
+			title: attributes.hide_date
+				? attributes.title
+				: [attributes.artist, attributes.title].filter(Boolean).join(' – '),
+			canonical: attributes.hide_date ? undefined : `/releases/${params.item_id}`,
 			description: toPlainText(attributes.description),
 			image: attributes.cover_art
 		}

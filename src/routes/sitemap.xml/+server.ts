@@ -22,7 +22,9 @@ export const GET = () => {
 		...Object.entries(collections).flatMap(([name, files]) =>
 			Object.keys(files).map((p) => `/${name}/${encodeURIComponent(slugOf(p))}`)
 		),
-		...getStoreItems().map((item) => `/store/${encodeURIComponent(item.slug)}`),
+		...getStoreItems()
+			.filter((item) => item.attributes.hide_date)
+			.map((item) => `/store/${encodeURIComponent(item.slug)}`),
 		...policies.map((s) => `/${s}`)
 	];
 	const urls = paths.map((p) => `\t<url><loc>${SITE}${p}</loc></url>`).join('\n');

@@ -6,7 +6,7 @@ export const load: PageLoad = async ({ params }) => {
 	return {
 		attributes,
 		meta: {
-			title: `${attributes.artist} – ${attributes.title}`,
+			title: [attributes.artist, attributes.title].filter(Boolean).join(' – '),
 			description: toPlainText(attributes.description),
 			image: attributes.cover_art
 		}

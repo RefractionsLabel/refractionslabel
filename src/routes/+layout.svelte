@@ -36,7 +36,8 @@
 		return path.charAt(0).toUpperCase() + path.slice(1);
 	});
 	const description = $derived(meta.description || DEFAULT_DESCRIPTION);
-	const url = $derived(SITE + page.url.pathname);
+	const url = $derived(SITE + (meta.canonical ?? page.url.pathname));
+	const indexable = $derived(!page.error && !meta.noindex);
 	const image = $derived(new URL(meta.image || DEFAULT_IMAGE, SITE).href);
 
 	const bgURL = $derived.by(() => {
@@ -55,12 +56,18 @@
 <svelte:head>
 	<title>{pageTitle}</title>
 	<meta name="description" content={description} />
-	<link rel="canonical" href={url} />
+	{#if indexable}
+		<link rel="canonical" href={url} />
+	{:else}
+		<meta name="robots" content="noindex" />
+	{/if}
 	<meta property="og:site_name" content="Refractions" />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={pageTitle} />
 	<meta property="og:description" content={description} />
-	<meta property="og:url" content={url} />
+	{#if indexable}
+		<meta property="og:url" content={url} />
+	{/if}
 	<meta property="og:image" content={image} />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>

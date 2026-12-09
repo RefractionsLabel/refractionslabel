@@ -15,12 +15,12 @@ export type StoreItem = {
 	attributes: Attributes;
 };
 
+import { slugOf } from '$lib/content';
+
 const productFiles = import.meta.glob<MarkdownModule>('$lib/_content/store/*.md', { eager: true });
 const releaseFiles = import.meta.glob<MarkdownModule>('$lib/_content/releases/*.md', {
 	eager: true
 });
-
-const slugOf = (path: string) => path.split('/').at(-1)?.replace(/\.md$/, '') ?? '';
 
 const fromProduct = (a: Attributes): Attributes => ({
 	...a,
@@ -48,5 +48,6 @@ export function getStoreItems(): StoreItem[] {
 }
 
 export function getStoreItem(slug: string): StoreItem | undefined {
-	return getStoreItems().find((item) => item.slug === slug);
+	const wanted = slug.normalize('NFC');
+	return getStoreItems().find((item) => item.slug === wanted);
 }

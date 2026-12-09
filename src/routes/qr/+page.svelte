@@ -2,7 +2,6 @@
 </script>
 
 <svelte:head>
-	<title>Redirecting...</title>
 	<script>
 		const redirectUrl = 'https://www.refractionslabel.com';
 		let redirectAlreadyTriggered = false;
